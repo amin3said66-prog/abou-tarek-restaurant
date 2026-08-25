@@ -8,23 +8,23 @@ export default {
     extend: {
       colors: {
         // Brand colors
-        primary: '#c81030',
-        'primary-light': 'rgba(200, 16, 46, 0.1)',
-        'primary-shadow': 'rgba(200, 16, 46, 0.2)',
-        'primary-dark': '#a00828',
+        primary: '#b51635',
+        'primary-light': '#fce9ed',
+        'primary-shadow': 'rgba(181, 22, 53, 0.2)',
+        'primary-dark': '#8f0f29',
         
-        gold: '#f5a623',
-        'gold-light': 'rgba(245, 166, 35, 0.1)',
-        'gold-text': '#7a4f00',
-        'gold-dark': '#d97f0e',
+        gold: '#d9921b',
+        'gold-light': '#fff4df',
+        'gold-text': '#825000',
+        'gold-dark': '#a65f00',
         
         // Semantic colors
-        error: '#dc2626',
-        'error-light': 'rgba(220, 38, 38, 0.1)',
-        'error-dark': '#991b1b',
+        error: '#c6293b',
+        'error-light': '#fff0f2',
+        'error-dark': '#8d1325',
         
-        success: '#16a34a',
-        'success-light': 'rgba(22, 163, 74, 0.1)',
+        success: '#087d56',
+        'success-light': '#e9f8f1',
         
         warning: '#f59e0b',
         'warning-light': 'rgba(245, 158, 11, 0.1)',
@@ -151,8 +151,8 @@ export default {
         'cards-lg': 'repeat(auto-fit, minmax(360px, 1fr))'
       },
       backgroundImage: {
-        'gradient-dark': 'linear-gradient(135deg, #1a0a0a 0%, #2d1015 100%)',
-        'gradient-hero': 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, #282828 100%)',
+        'gradient-dark': 'linear-gradient(135deg, #261b17 0%, #4a1b25 100%)',
+        'gradient-hero': 'linear-gradient(to bottom, rgba(25,12,9,0) 0%, #1d1411 100%)',
         'gradient-glass': 'rgba(255, 255, 255, 0.07)'
       },
       opacity: {
