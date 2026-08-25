@@ -1,6 +1,6 @@
 <template>
   <DefaultLayout>
-    <section class="page-hero" :style="{ backgroundImage: 'url(/Homebg.png)' }" aria-label="News">
+    <section class="page-hero news-page-hero" aria-label="News">
       <div class="page-hero-inner">
         <span class="page-eyebrow">{{ t('كشري أبو طارق', 'Koshary Abou Tarek') }}</span>
         <h1 class="page-hero-title">{{ t('الأخبار', 'News') }}</h1>
@@ -13,7 +13,7 @@
 
         <!-- Featured article -->
         <article class="news-featured">
-          <div class="featured-thumb" :style="{ background: featuredNews.color }">
+          <div class="featured-thumb" :class="`featured-thumb--${featuredNews.id}`">
             <AppIcon :name="featuredNews.icon" :size="56" color="rgba(255,255,255,.85)" aria-hidden="true" />
           </div>
           <div class="featured-text">
@@ -27,7 +27,7 @@
         <!-- All articles grid -->
         <div class="all-news-grid">
           <article v-for="a in allNews" :key="a.id" class="news-card">
-            <div class="news-thumb">
+            <div class="news-thumb" :class="`news-thumb--${a.id}`">
               <AppIcon :name="a.icon" :size="32" color="rgba(255,255,255,.85)" aria-hidden="true" />
             </div>
             <div class="news-body-inner">
@@ -64,6 +64,7 @@ const allNews = allNewsData.slice(1)
   background-size: cover; background-position: center;
   min-height: 280px; display: flex; align-items: center; justify-content: center;
 }
+.news-page-hero { background-image: url('/Homebg.png'); }
 .page-hero::before {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(to bottom, rgba(15,4,4,.72) 0%, rgba(20,6,6,.85) 100%);
@@ -79,7 +80,8 @@ const allNews = allNewsData.slice(1)
   transition:border-color .2s; align-items:center;
 }
 .news-featured:hover { border-color:var(--primary); }
-.featured-thumb { background:linear-gradient(135deg,#1a0a0a,#3d1515); display:flex; align-items:center; justify-content:center; height:100%; min-height:220px; }
+.featured-thumb { display:flex; align-items:center; justify-content:center; height:100%; min-height:220px; }
+.featured-thumb--1 { background: linear-gradient(135deg, #3a1520, #7b2436); }
 .featured-text { padding:var(--sp-6); }
 .featured-text h2 { font-size:1.3rem; font-weight:900; color:var(--text); margin:var(--sp-2) 0 var(--sp-3); line-height:1.35; }
 .featured-text p  { font-size:.88rem; color:var(--text-muted); line-height:1.75; margin:0 0 var(--sp-3); }
@@ -91,7 +93,13 @@ const allNews = allNewsData.slice(1)
 .all-news-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-4); }
 .news-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--r-2xl); overflow:hidden; transition:border-color .2s,box-shadow .2s,transform .2s; }
 .news-card:hover { border-color:var(--primary); box-shadow:var(--shadow-md); transform:translateY(-3px); }
-.news-thumb { aspect-ratio:16/9; background:linear-gradient(135deg,#1a0a0a,#2d1515); display:flex; align-items:center; justify-content:center; }
+.news-thumb { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; }
+.news-thumb--2 { background: linear-gradient(135deg, #17233a, #2a517f); }
+.news-thumb--3 { background: linear-gradient(135deg, #163328, #29704d); }
+.news-thumb--4 { background: linear-gradient(135deg, #3d3215, #806721); }
+.news-thumb--5 { background: linear-gradient(135deg, #202044, #354f78); }
+.news-thumb--6 { background: linear-gradient(135deg, #3f1d3d, #713e70); }
+.news-thumb--7 { background: linear-gradient(135deg, #423210, #82651d); }
 .news-body-inner { padding:var(--sp-4) var(--sp-5); }
 .news-body-inner h3 { font-size:.9rem; font-weight:800; color:var(--text); margin:0 0 var(--sp-2); line-height:1.4; }
 .news-body-inner p  { font-size:.8rem; color:var(--text-muted); line-height:1.6; margin:0 0 var(--sp-3); }
